@@ -132,7 +132,8 @@ async function displayPdf(bytes,ctrl){
  for(const el of by('viewer').children)app.observer.observe(el);
  message('pdf-status',pdf.numPages+' '+(pdf.numPages===1?'pagina':'pagine')+' · PDF originale AIFA');
 }
-async function openLeaflet(item){
+function packMatching(item,aic){return (item.confezioni||[]).find(p=>/^\d{1,9}$/.test(String(p.aic??''))&&String(p.aic).padStart(9,'0')===aic);}
+async function openLeaflet(item, aic=null){
  app.leaflet?.abort();resetPdf();
  const ctrl=new AbortController();app.leaflet=ctrl;
  by('pdf-title').textContent=item.medicinale?.denominazioneMedicinale||'Foglio illustrativo';
@@ -144,14 +145,19 @@ async function openLeaflet(item){
  try{
   const detail=await request('formadosaggio/'+encodeURIComponent(item.id)+'?lang=it',ctrl.signal);
   if(app.leaflet!==ctrl||ctrl.signal.aborted)return;
+  if(aic){
+   const pack=packMatching(detail,aic);
+   if(!pack)throw Error('La scheda AIFA non conferma questa confezione. Nessun PDF aperto.');
+   by('dose').textContent=(pack.denominazionePackage||detail.descrizioneFormaDosaggio||'Confezione')+' · AIC '+aic;
+  }
   if(detail.flagFI===false)throw Error('AIFA non indica un foglio illustrativo disponibile per questa voce.');
   if(detail.tipoAutorizzazione==='P')by('reader-note').textContent='Importazione parallela: AIFA rimanda al foglio del medicinale di riferimento. Controlla anche il foglio nella confezione.';
   const bytes=await request(leafletPath(detail),ctrl.signal,true);
   if(app.leaflet!==ctrl||ctrl.signal.aborted)return;
   app.blob=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
   const name=String(detail.medicinale?.denominazioneMedicinale||item.medicinale?.denominazioneMedicinale||'AIFA').trim().replace(/[^\p{L}\p{N}-]+/gu,'_').slice(0,75);
-  const aic=new URL(API+leafletPath(detail)).pathname.split('/').at(-2);
-  by('save').download='Foglio_illustrativo_'+name+'_'+aic+'.pdf';
+  const drugAic=new URL(API+leafletPath(detail)).pathname.split('/').at(-2);
+  by('save').download='Foglio_illustrativo_'+name+'_'+drugAic+'.pdf';
   for(const id of ['save','open']){by(id).href=app.blob;by(id).hidden=false;}
   message('pdf-status','PDF originale AIFA pronto. Apro l’anteprima…');
   try{await displayPdf(bytes,ctrl);}catch{if(app.leaflet===ctrl&&!ctrl.signal.aborted)message('pdf-status','Il PDF è pronto. Per leggerlo usa «Apri PDF»; per conservarlo usa «Salva PDF».');}
