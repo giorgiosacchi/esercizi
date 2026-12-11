@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111d31">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Esercizi | Infermieristica e Ostetricia</title>
+<link rel="manifest" href="./inf.webmanifest">
+<link rel="apple-touch-icon" href="./inf-icon-192.png">
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111d31;color:#f8f5ee}
+body{margin:0}
+main{position:relative;isolation:isolate;display:grid;align-items:center;min-height:100vh;min-height:100svh;min-height:100dvh;padding:max(1.75rem,env(safe-area-inset-top)) max(clamp(1.4rem,7vw,8rem),env(safe-area-inset-right)) max(1.75rem,env(safe-area-inset-bottom)) max(clamp(1.4rem,7vw,8rem),env(safe-area-inset-left));overflow:hidden;background:radial-gradient(ellipse at 86% 18%,#263d55 0%,transparent 50%),linear-gradient(135deg,#101a2d 0%,#15243a 60%,#1b3148 100%)}
+main::before{content:"";position:absolute;z-index:-1;right:clamp(-12rem,-8vw,-3rem);top:clamp(-17rem,-12vw,-4rem);width:clamp(16rem,52vw,50rem);aspect-ratio:1;border:1px solid #b5c3de24;border-radius:50%;box-shadow:0 0 0 1.8rem #b5c3de0c,0 0 0 3.6rem #b5c3de08;pointer-events:none}
+.cover{width:min(100%,75rem);margin-inline:auto}
+.identity{display:grid;gap:.45rem;margin:0 0 clamp(2.5rem,9vh,7rem);font-size:clamp(.95rem,2.1vw,1.35rem);font-style:normal;line-height:1.35}
+.year{color:#c3d0e0;font-size:.88em}
+.course{display:flex;align-items:flex-start;gap:.72rem;margin:0;color:#e0e8f1;font-size:clamp(.95rem,2.05vw,1.46rem);line-height:1.35;font-weight:550}
+.course::before{content:"";height:2px;width:clamp(1rem,3vw,2.4rem);flex:none;margin-top:.67em;background:#ecab96}
+h1{margin:.16em 0 0;font:500 clamp(3.35rem,11.8vw,9rem)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.05em;overflow-wrap:break-word}
+@media (max-height:440px) and (orientation:landscape){.identity{margin-bottom:clamp(1rem,4vh,2rem)}h1{font-size:clamp(3.25rem,12vh,5rem)}}
+@media (max-width:320px){h1{font-size:clamp(2.35rem,16vw,3.35rem)}}
+</style>
+</head>
+<body>
+<main>
+<section class="cover" aria-labelledby="titolo">
+<p class="identity"><strong>Università degli Studi di Genova</strong><span class="year">Anno accademico 2026/2027</span></p>
+<p class="course">Corso di studi Infermieristica–Ostetricia</p>
+<h1 id="titolo">Esercizi</h1>
+</section>
+</main>
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./inf-sw.js', {scope:'./'}).catch(error => {
+      console.warn('Esercizi: modalità offline non disponibile.', error);
+    });
+  });
+}
+</script>
+</body>
+</html>
