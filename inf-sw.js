@@ -2,13 +2,13 @@
 const page = new URL('./index.html', self.location);
 const home = new URL('./', self.location);
 const prefix = 'unige-inf:' + page.href + ':';
-const cacheName = prefix + '1';
-const assets = ['./inf.webmanifest','./inf-icon-192.png','./inf-icon-512.png'].map(path => new URL(path, self.location).href);
+const cacheName = prefix + '2';
+const assets = ['./inf.webmanifest','./inf-icon-192.png','./inf-icon-512.png','./fogli-aifa.js?v=1'].map(path => new URL(path, self.location).href);
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(cacheName);
-    await cache.addAll(['./index.html','./inf.webmanifest','./inf-icon-192.png','./inf-icon-512.png'].map(path => new Request(new URL(path, self.location), {cache:'reload'})));
+    await cache.addAll(['./index.html','./inf.webmanifest','./inf-icon-192.png','./inf-icon-512.png','./fogli-aifa.js?v=1'].map(path => new Request(new URL(path, self.location), {cache:'reload'})));
     await self.skipWaiting();
   })());
 });
